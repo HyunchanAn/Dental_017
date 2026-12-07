@@ -1,0 +1,8 @@
+2026-12-03
+- `Dental_017` 초기 저장소 구조(표준 4폴더 체계 포함) 및 CBCT DICOM 전처리·MPR·STL 추출 핵심 엔진 구현 완료 (`src/cbct_io.py`, `src/mpr_viz.py`, `src/mesh_extract.py`, `src/segmentation.py`, `src/cli.py`).
+- `HDXWILL / DENTRI` `JPEG Lossless` (`1.2.840.10008.1.2.4.70`) 대형 FOV CBCT 스펙에 맞춰 `SimpleITK.ImageSeriesReader` 기반 로딩 및 PHI 익명화 감사 파이프라인 구축.
+- `TotalSegmentator` (`--task teeth`, Apache-2.0, 77-class) 3D 치과 분할 백엔드(`TotalSegmentatorTeethBackend`) 및 컬러 오버레이 MPR 렌더러(`export_segmentation_overlay_mpr`) 구현 완료.
+- 합성 3D 볼륨 단위 테스트(`tests/test_cbct_pipeline.py`, `3 passed`) 및 실제 익명화 대형 FOV CBCT(`CBCT_anon_01`, `0.4 mm` 등방성) `RTX 4060 Laptop GPU` 실추론 검증 통과 (`59개` 해부학 구조물 분할, `57개` 개별 `.stl` 메쉬 추출 완료 — 상·하악골, 좌·우 하치조신경관, 좌·우 상악동, 기도, 개별 FDI 치아 및 치수강).
+- 관찰 사항: `TotalSegmentator --task teeth`는 치열·악골 영역을 자동 크롭해 추론하므로 상하악 폭경·치축 계측에는 즉시 활용 가능하나, 두개저(`S`/`N`/`Po`/`Or`) 및 하악지 후방(`Go`)을 포함한 3D 세팔로 계측(`Dental_018`) 시에는 전체 FOV 3D 볼륨(또는 `craniofacial_structures`)을 병행 사용해야 함.
+- 다음 인계 사항:
+  - `Dental_018` (3D 교정 진단 계측 — 1차: 상하악 폭경 부조화 및 구치부 치축 경사도, 2차: 전체 FOV 3D 두개저·악골 수직/수평 부조화) 설계 및 구현 착수.
